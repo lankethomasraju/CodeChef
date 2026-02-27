@@ -1,0 +1,38 @@
+def solve():
+    n, k = map(int, input().split())
+    a = list(map(int, input().split()))
+
+    motu_elements = []
+    tomu_elements = []
+
+    for i in range(n):
+        if i % 2 == 0:
+            motu_elements.append(a[i])
+        else:
+            tomu_elements.append(a[i])
+
+    # Sort Tomu's elements in ascending order, Motu's in descending
+    tomu_elements.sort()
+    motu_elements.sort(reverse=True)
+
+    # Perform at most K swaps
+    for i in range(min(k, len(tomu_elements))): # Ensure we don't go out of bounds
+        if tomu_elements[i] < motu_elements[i]:
+            tomu_elements[i], motu_elements[i] = motu_elements[i], tomu_elements[i]
+        else:
+            # If a swap doesn't help, subsequent swaps won't either
+            break
+
+    # Calculate final sums
+    sum_motu = sum(motu_elements)
+    sum_tomu = sum(tomu_elements)
+
+    if sum_tomu > sum_motu:
+        print("YES")
+    else:
+        print("NO")
+
+# Handle test cases
+t = int(input())
+for _ in range(t):
+    solve()
